@@ -3,6 +3,19 @@
 from decimal import Decimal
 
 from claimtether.manuscript import DIMENSIONS
+from claimtether.equivalence import (
+    CONTAINED,
+    CROSSING,
+    OUTSIDE,
+    TOUCHING,
+    STATUSES,
+    build_basis,
+    classify_interval,
+    evaluate_equivalence,
+    equivalence_result,
+    recompute_basis,
+    summarize_run,
+)
 
 
 def canonical(value, unit):

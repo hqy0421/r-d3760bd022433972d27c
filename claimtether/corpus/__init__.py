@@ -1,11 +1,25 @@
 """Published study editions and anchored observations."""
 
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import json
 from pathlib import Path
 
-from claimtether.manuscript import Span
+from claimtether.manuscript import DIMENSIONS, Span, normalize_confidence
+
+
+@dataclass(frozen=True)
+class Interval:
+    """A reported confidence interval exactly as published (raw strings kept)."""
+
+    low: str
+    high: str
+    confidence: str
+    unit: str
+
+    def to_dict(self):
+        return {"low": self.low, "high": self.high, "confidence": self.confidence, "unit": self.unit}
 
 
 @dataclass(frozen=True)
@@ -25,6 +39,7 @@ class Observation:
     method: str
     unit: str
     effect: str
+    interval: "Interval | None" = None
 
     def citation(self):
         return {
@@ -35,6 +50,7 @@ class Observation:
             "population": self.population, "intervention": self.intervention,
             "comparator": self.comparator, "outcome": self.outcome, "method": self.method,
             "unit": self.unit, "effect": self.effect,
+            "interval": self.interval.to_dict() if self.interval is not None else None,
         }
 
 
@@ -62,11 +78,51 @@ class Corpus:
         span = Span(row["start"], row["end"], row["quote"])
         if not span.verified(row["passage"]):
             raise ValueError(f"invalid quotation {key}")
+        interval = self._parse_interval(key, row)
         self.observations[key] = Observation(
             key, study, edition["id"], edition["title"], edition["issued"], row["passage"],
             span, tuple(row["tags"]), row["population"], row["intervention"], row["comparator"],
-            row["outcome"], row["method"], row["unit"], row["effect"],
+            row["outcome"], row["method"], row["unit"], row["effect"], interval,
         )
+
+    @staticmethod
+    def _parse_interval(key, row):
+        raw = row.get("interval")
+        if raw is None:
+            # Tolerate flat CI fields in same-format synthetic corpora.
+            if any(field in row for field in ("ci_low", "ci_high", "interval_low")):
+                raw = {
+                    "low": row.get("ci_low", row.get("interval_low")),
+                    "high": row.get("ci_high", row.get("interval_high")),
+                    "confidence": row.get("confidence", row.get("ci_confidence", "95")),
+                    "unit": row.get("interval_unit", row["unit"]),
+                }
+            else:
+                return None
+        if not isinstance(raw, dict):
+            raise ValueError(f"invalid interval {key}")
+
+        def pick(keys, default=None):
+            for field in keys:
+                if field in raw and raw[field] is not None:
+                    return raw[field]
+            return default
+
+        try:
+            low = str(pick(("low", "ci_low", "lower", "lo"))).strip()
+            high = str(pick(("high", "ci_high", "upper", "hi"))).strip()
+            confidence = normalize_confidence(
+                pick(("confidence", "confidence_level", "level", "ci_level", "ci_confidence"), "95"))
+            unit = str(pick(("unit", "interval_unit"), row["unit"])).strip()
+            Decimal(low)
+            Decimal(high)
+        except (KeyError, TypeError, ValueError, InvalidOperation) as exc:
+            raise ValueError(f"invalid interval {key}") from exc
+        if unit not in DIMENSIONS:
+            raise ValueError(f"unknown interval unit {unit} in {key}")
+        if Decimal(low) > Decimal(high):
+            raise ValueError(f"interval low exceeds high in {key}")
+        return Interval(low=low, high=high, confidence=confidence, unit=unit)
 
     @classmethod
     def load(cls, path):

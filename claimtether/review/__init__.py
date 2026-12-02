@@ -8,7 +8,9 @@ from uuid import uuid4
 
 from claimtether.assessment import result
 from claimtether.discovery import discover
+from claimtether.equivalence import equivalence_result
 from claimtether.manuscript import grounded_claims, scope_from
+from claimtether.publication import diff_reviews
 
 
 class Missing(LookupError):
@@ -68,6 +70,19 @@ class Workspace:
     def get_review(self, key):
         return self._record("reviews", key)
 
+    def compare_reviews(self, old_id, new_id):
+        """Diff any two immutable reviews (typically two bound settings)."""
+        return diff_reviews(self.get_review(old_id), self.get_review(new_id))
+
+    def _latest_prior_review(self, manuscript_id, claim_key):
+        with closing(self.connect()) as db:
+            rows = db.execute("SELECT body FROM reviews ORDER BY rowid").fetchall()
+        for row in reversed(rows):
+            item = json.loads(row[0])
+            if item.get("manuscript_id") == manuscript_id and item.get("claim", {}).get("key") == claim_key:
+                return item
+        return None
+
     def _claim_at(self, key, claim_key, expected):
         if type(expected) is not int or expected < 0:
             raise ValueError("revision must be a nonnegative integer")
@@ -107,8 +122,11 @@ class Workspace:
             raise ValueError("configure claim scope first")
         if not isinstance(pins, dict) or any(not isinstance(v, str) for v in pins.values()):
             raise ValueError("pins must map study ids to edition ids")
-        editions, observations, rejected = discover(claim, self.corpus, pins, self.adapter)
-        run = result(claim["scope"], observations, rejected)
+        editions, observations, rejected = discover(claim, self.corpus, pins, self.adapter, limit=32)
+        if claim["scope"].get("mode") == "equivalence":
+            run = equivalence_result(claim["scope"], observations, rejected)
+        else:
+            run = result(claim["scope"], observations, rejected)
         claim["run"] = {"id": uuid4().hex, "editions": editions, **run}
         claim.pop("review_id", None)
         return self._save(doc)
@@ -145,6 +163,12 @@ class Workspace:
             "claim": {field: claim[field] for field in ("key", "start", "end", "text", "scope")},
             "run": run, "verdict": verdict, "reason": reason.strip(), "selected": selected,
         }
+        prior = self._latest_prior_review(doc["id"], claim["key"])
+        if prior is not None:
+            review["lineage"] = {
+                "previous_review_id": prior["id"],
+                "diff": diff_reviews(prior, review),
+            }
         claim["review_id"] = review["id"]
         self._save(doc, review)
-        return {"manuscript": doc, "review_id": review["id"]}
+        return {"manuscript": doc, "review_id": review["id"], "review": review}

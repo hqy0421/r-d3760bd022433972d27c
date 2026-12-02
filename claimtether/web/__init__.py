@@ -60,6 +60,9 @@ def handler_for(workspace):
                     payload = export_review(workspace, parts[2])
                     self.json_response(200, payload, f'{payload["id"]}.json')
                     return
+                if len(parts) == 5 and parts[:2] == ["api", "reviews"] and parts[3] == "diff":
+                    self.json_response(200, workspace.compare_reviews(parts[2], parts[4]))
+                    return
             elif url == "/api/manuscripts":
                 self.json_response(201, workspace.create(self.read_body().get("source")))
                 return

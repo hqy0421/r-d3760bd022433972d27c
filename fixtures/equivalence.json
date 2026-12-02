@@ -1,0 +1,467 @@
+{
+  "synthetic": true,
+  "note": "虚构的等效区间审阅合成材料；区间与数值仅用于规则核验，不代表真实研究。",
+  "studies": [
+    {
+      "id": "eqmatrix",
+      "editions": [
+        {
+          "id": "preprint",
+          "issued": "2025-01-20",
+          "title": "遮阴效应等效性配对检验（预印本）",
+          "observations": [
+            {
+              "id": "inside",
+              "population": "adult",
+              "quote": "预印本中成人步道两种测量方案的温差等效区间为 [-0.6, 0.6]°C（95% 置信水平）。",
+              "effect": "0.0",
+              "passage": "结果摘录。预印本中成人步道两种测量方案的温差等效区间为 [-0.6, 0.6]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 52,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-0.6",
+                "high": "0.6",
+                "confidence": "95",
+                "unit": "c"
+              }
+            }
+          ]
+        },
+        {
+          "id": "journal",
+          "issued": "2025-06-15",
+          "title": "遮阴效应等效性配对检验（刊行版）",
+          "observations": [
+            {
+              "id": "inside",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-1.5, 1.5]°C（95% 置信水平）。",
+              "effect": "0.0",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-1.5, 1.5]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-1.5",
+                "high": "1.5",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "touch-low",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-2.0, 1.5]°C（95% 置信水平）。",
+              "effect": "-0.25",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-2.0, 1.5]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-2.0",
+                "high": "1.5",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "touch-high",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-1.0, 2.0]°C（95% 置信水平）。",
+              "effect": "0.5",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-1.0, 2.0]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-1.0",
+                "high": "2.0",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "touch-outer-low",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-3.0, -2.0]°C（95% 置信水平）。",
+              "effect": "-2.5",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-3.0, -2.0]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 49,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-3.0",
+                "high": "-2.0",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "touch-outer-high",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [2.0, 3.0]°C（95% 置信水平）。",
+              "effect": "2.5",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [2.0, 3.0]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 47,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "2.0",
+                "high": "3.0",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "cross-low",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-2.5, 1.5]°C（95% 置信水平）。",
+              "effect": "-0.5",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-2.5, 1.5]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-2.5",
+                "high": "1.5",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "cross-high",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-1.0, 2.6]°C（95% 置信水平）。",
+              "effect": "0.8",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-1.0, 2.6]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-1.0",
+                "high": "2.6",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "span-both",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-3.0, 3.0]°C（95% 置信水平）。",
+              "effect": "0.0",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-3.0, 3.0]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-3.0",
+                "high": "3.0",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "outside-low",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-4.0, -3.0]°C（95% 置信水平）。",
+              "effect": "-3.5",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-4.0, -3.0]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 49,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-4.0",
+                "high": "-3.0",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "outside-high",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [2.5, 3.5]°C（95% 置信水平）。",
+              "effect": "3.0",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [2.5, 3.5]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 47,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "2.5",
+                "high": "3.5",
+                "confidence": "95",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "cl90-contained",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-1.8, 1.8]°C（90% 置信水平）。",
+              "effect": "0.0",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-1.8, 1.8]°C（90% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence",
+                "90"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-1.8",
+                "high": "1.8",
+                "confidence": "90",
+                "unit": "c"
+              }
+            },
+            {
+              "id": "f-edge",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-3.6, 3.6]°F（95% 置信水平）。",
+              "effect": "0.0",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-3.6, 3.6]°F（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "f",
+              "interval": {
+                "low": "-3.6",
+                "high": "3.6",
+                "confidence": "95",
+                "unit": "f"
+              }
+            },
+            {
+              "id": "f-inside",
+              "population": "adult",
+              "quote": "成人步道两种测量方案的温差等效区间为 [-2.7, 2.7]°F（95% 置信水平）。",
+              "effect": "0.0",
+              "passage": "结果摘录。成人步道两种测量方案的温差等效区间为 [-2.7, 2.7]°F（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "f",
+              "interval": {
+                "low": "-2.7",
+                "high": "2.7",
+                "confidence": "95",
+                "unit": "f"
+              }
+            },
+            {
+              "id": "percent-background",
+              "population": "adult",
+              "quote": "成人步道相对变化的等效区间为 [5, 9]%（95% 置信水平）。",
+              "effect": "7",
+              "passage": "结果摘录。成人步道相对变化的等效区间为 [5, 9]%（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 38,
+              "tags": [
+                "等效",
+                "相对变化",
+                "置信区间"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "percent",
+              "interval": {
+                "low": "5",
+                "high": "9",
+                "confidence": "95",
+                "unit": "percent"
+              }
+            },
+            {
+              "id": "pp-background",
+              "population": "adult",
+              "quote": "成人步道湿润率差值的等效区间为 [1, 3] 个百分点（95% 置信水平）。",
+              "effect": "2",
+              "passage": "结果摘录。成人步道湿润率差值的等效区间为 [1, 3] 个百分点（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 43,
+              "tags": [
+                "等效",
+                "百分点",
+                "湿润率",
+                "置信区间"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "pp",
+              "interval": {
+                "low": "1",
+                "high": "3",
+                "confidence": "95",
+                "unit": "pp"
+              }
+            },
+            {
+              "id": "school-inside",
+              "population": "school",
+              "quote": "学校步道两种测量方案的温差等效区间为 [-0.8, 0.8]°C（95% 置信水平）。",
+              "effect": "0.0",
+              "passage": "结果摘录。学校步道两种测量方案的温差等效区间为 [-0.8, 0.8]°C（95% 置信水平）。 各组测点由该版方法附录定义。",
+              "start": 5,
+              "end": 48,
+              "tags": [
+                "等效",
+                "置信区间",
+                "温差",
+                "equivalence"
+              ],
+              "intervention": "canopy",
+              "comparator": "dual-protocol",
+              "outcome": "equivalence-difference",
+              "method": "paired-field",
+              "unit": "c",
+              "interval": {
+                "low": "-0.8",
+                "high": "0.8",
+                "confidence": "95",
+                "unit": "c"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
